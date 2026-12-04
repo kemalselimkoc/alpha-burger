@@ -54,8 +54,6 @@ nav a:hover,nav a:focus-visible{background:var(--g7);outline:none}
 .stage{animation:float 6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 [data-tilt]{transition:transform .3s ease;will-change:transform}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-@media(max-width:1099px){#fx{display:none}}
 @media(prefers-reduced-motion:reduce){.stage{animation:none}}
 .screen{background:#0b0c0b;border-radius:28px;overflow:hidden}
 .prof{display:flex;gap:12px;align-items:center;padding:16px 14px 10px}
@@ -964,8 +962,6 @@ $('bios').innerHTML=bios.map(([t,rec,b],i)=>`<div class="hlopt"><h4>${t}${rec?'<
 $('bios').addEventListener('click',async e=>{const b=e.target.closest('[data-bio]');if(!b)return;try{await navigator.clipboard.writeText($('bio'+b.dataset.bio).textContent);b.textContent='Kopyalandı'}catch(err){b.textContent='Kopyalanamadı, metni seçip kopyalayın'}setTimeout(()=>b.textContent='Bio\'yu kopyala',2200)});
 }
 </script>
-<canvas id="fx" aria-hidden="true"></canvas>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -981,81 +977,6 @@ el.addEventListener('pointerleave',()=>{el.style.transform=''});
 });
 }
 
-/* floating 3D food in the side gutters */
-const cv=document.getElementById('fx');
-if(window.THREE&&cv){
-const T=THREE;
-let rd;
-try{rd=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){rd=null}
-if(rd){
-rd.setPixelRatio(Math.min(devicePixelRatio||1,2));
-const sc=new T.Scene();
-const fov=35,camZ=14;
-const cam=new T.PerspectiveCamera(fov,1,.1,100);cam.position.z=camZ;
-sc.add(new T.HemisphereLight(0xfff1dc,0x0d3a2a,.95));
-const dl=new T.DirectionalLight(0xffd9a8,1.15);dl.position.set(-4,6,8);sc.add(dl);
-const rim=new T.DirectionalLight(0xef5b24,.5);rim.position.set(6,-2,-4);sc.add(rim);
-const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:0,flatShading:true},o||{}));
-const bunM=M(0xd9822f,{roughness:.5});
-const mk=(geo,mat,y,g)=>{const m=new T.Mesh(geo,mat);m.position.y=y||0;g.add(m);return m};
-
-const burger=()=>{const g=new T.Group();
-mk(new T.CylinderGeometry(1,.92,.34,22),bunM,-.6,g);
-mk(new T.CylinderGeometry(1.07,1.07,.32,22),M(0x4a2616,{roughness:.9}),-.27,g);
-const ch=mk(new T.BoxGeometry(1.72,.05,1.72),M(0xf4b23e,{roughness:.35}),-.08,g);ch.rotation.y=Math.PI/4;
-mk(new T.CylinderGeometry(1.14,1.1,.08,9),M(0x3e8a3a),0,g);
-mk(new T.CylinderGeometry(.9,.9,.1,14),M(0xd2412a),.09,g);
-const top=mk(new T.SphereGeometry(1,22,11,0,Math.PI*2,0,Math.PI/2),bunM,.14,g);top.scale.set(1,.68,1);
-const sg=new T.SphereGeometry(.055,6,4),sm=M(0xfbefd6,{flatShading:false});
-for(let i=0;i<16;i++){const th=i*2.39996,ph=.25+(i%5)*.22,s=new T.Mesh(sg,sm);
-s.position.set(Math.sin(ph)*Math.cos(th),.14+Math.cos(ph)*.68,Math.sin(ph)*Math.sin(th));s.scale.set(1,.55,1.9);s.lookAt(0,-2,0);g.add(s)}
-return g};
-
-const pasta=()=>{const g=new T.Group();
-mk(new T.TorusKnotGeometry(.62,.15,140,10,2,5),M(0xf2c462,{roughness:.45}),.25,g);
-const steel=M(0xc9cdc9,{metalness:.85,roughness:.28,flatShading:false});
-mk(new T.CylinderGeometry(.06,.06,2.6,10),steel,.6,g);
-for(let i=-1.5;i<=1.5;i++){const p=mk(new T.BoxGeometry(.05,.6,.05),steel,-.95,g);p.position.x=i*.11}
-mk(new T.BoxGeometry(.42,.08,.08),steel,-.66,g);
-const pg=new T.BoxGeometry(.09,.09,.09),pm=M(0xfff7e6);
-for(let i=0;i<9;i++){const c=new T.Mesh(pg,pm);const a=i*.7;c.position.set(Math.cos(a)*.75,.3+Math.sin(i*1.3)*.5,Math.sin(a)*.75);c.rotation.set(i,i*2,0);g.add(c)}
-return g};
-
-const cheese=()=>{const g=new T.Group();const m=mk(new T.BoxGeometry(1.5,.07,1.5,3,1,3),M(0xf4b23e,{roughness:.35}),0,g);
-const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,p.getY(i)-Math.max(0,x)*Math.max(0,x)*.35-Math.max(0,-z)*.2)}m.geometry.computeVertexNormals();return g};
-const tomato=()=>{const g=new T.Group();mk(new T.CylinderGeometry(.75,.75,.16,16),M(0xd2412a),0,g);
-const s=M(0xf6c9a8);for(let i=0;i<5;i++){const a=i/5*Math.PI*2,c=new T.Mesh(new T.SphereGeometry(.12,6,4),s);c.position.set(Math.cos(a)*.38,.07,Math.sin(a)*.38);c.scale.set(1,.4,1.6);c.lookAt(0,.07,0);g.add(c)}return g};
-const parm=()=>{const g=new T.Group();const w=mk(new T.CylinderGeometry(.9,.9,.6,3,1,false,0,Math.PI/3),M(0xf4ecd8,{roughness:.8}),0,g);w.rotation.x=.2;return g};
-
-const make={burger,pasta,cheese,tomato,parm};
-/* type, side, start height (share of screen), size px, scroll speed */
-const plan=[['burger','l',.24,170,.22],['pasta','r',.36,170,.3],['cheese','r',.08,90,.4],['tomato','l',.66,80,.35],['parm','r',.74,90,.18],['burger','r',1.15,120,.26],['cheese','l',.95,85,.3],['pasta','l',1.4,130,.2],['tomato','r',1.6,75,.38]];
-const objs=plan.map(([k,s,y,px,sp],i)=>{const o=make[k]();o.userData={s,y,px,sp,ph:i*1.7,k};o.rotation.set(.4,i,0);sc.add(o);return o});
-
-let vw=0,vh=0,u=1,mx=0,my=0,last=performance.now(),t=0;
-const size=()=>{vw=innerWidth;vh=innerHeight;rd.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix();u=2*Math.tan(fov*Math.PI/360)*camZ/vh};
-const place=()=>{
-const gut=Math.max((vw-1240)/2,vw*.05),sy=scrollY;
-for(const o of objs){const d=o.userData,sz=d.px,span=vh*1.9+sz*2;
-const cx=gut>=sz?gut/2:gut-sz*.42;const px=d.s==='l'?cx:vw-cx;
-let py=((d.y*vh-sy*d.sp)%span+span)%span-sz;
-py+=Math.sin(t*.8+d.ph)*8;
-o.position.set((px-vw/2)*u,(vh/2-py)*u,0);
-o.scale.setScalar(sz*u/(d.k==='burger'?2.2:d.k==='pasta'?2.4:1.6));
-o.rotation.x=.45+Math.sin(t*.6+d.ph)*.18+my*.25;
-o.rotation.z=Math.sin(t*.4+d.ph)*.12+mx*.15;
-o.rotation.y=d.ph+t*.45+sy*.003*(d.s==='l'?1:-1)}};
-const draw=()=>{if(getComputedStyle(cv).display==='none')return;place();rd.render(sc,cam)};
-size();
-addEventListener('resize',()=>{size();draw()});
-if(reduce){draw();addEventListener('scroll',draw,{passive:true})}
-else{
-addEventListener('pointermove',e=>{mx=e.clientX/vw-.5;my=e.clientY/vh-.5},{passive:true});
-const loop=now=>{t+=Math.min(.05,(now-last)/1000);last=now;draw();requestAnimationFrame(loop)};
-requestAnimationFrame(loop);
-}
-}
-}
 }
 </script>
 </body>
