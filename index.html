@@ -113,9 +113,13 @@ td b{white-space:nowrap}
 .bio{background:#0b0c0b;color:#eee;border-radius:12px;padding:18px 20px;font-size:15px;line-height:1.6;white-space:pre-line;font-family:Barlow,sans-serif}
 .btn{appearance:none;border:0;background:var(--or);color:var(--ink);font:700 15px/1 "Barlow Condensed",sans-serif;padding:13px 18px;border-radius:6px;cursor:pointer;min-height:44px;margin-top:12px}
 .btn:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
-.hlrow{display:flex;flex-wrap:wrap;gap:18px}
-.hlrow div{text-align:center;font-size:14px;width:76px}
-.hlrow svg{width:76px;height:76px;display:block;margin-bottom:6px}
+.hlopt{padding:14px 0 16px;border-bottom:1px solid #0000001a}
+.hlopt h4{margin:0 0 2px;font:700 16px/1.3 Barlow,sans-serif}
+.hlopt h4 span{display:inline-block;background:var(--or);color:var(--ink);font:700 12px/1 "Barlow Condensed",sans-serif;padding:4px 6px;border-radius:3px;margin-left:6px;vertical-align:2px}
+.hlopt p{margin:0 0 10px;font-size:14px;color:#4b5a51}
+.hlrow{display:flex;flex-wrap:wrap;gap:10px 12px}
+.hlrow div{text-align:center;font-size:12px;width:58px}
+.hlrow svg{width:58px;height:58px;display:block;margin-bottom:4px}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);background:var(--ink)}
 footer b{color:var(--cr)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}
@@ -312,20 +316,16 @@ footer b{color:var(--cr)}
 <div class="two" style="margin-top:14px">
 <div>
 <h3>Bio önerimiz</h3>
-<div class="bio" id="bioText">Alpha Burger &amp; Makarna
-Sektörün Alfası 🍔🍝
-El yapımı burger · Parmesan makarna
-📍 Atatürk Cad., Polatlı
-🕐 Her gün __:__ – __:__
-💳 Yemek kartları geçer
-👇 Menü · Yol tarifi · Sipariş</div>
+<div class="bio" id="bioText">Sektörün Alfası.
+El yapımı burger &amp; parmesan makarna
+📍 Polatlı</div>
 <button class="btn" id="copy" type="button">Bio'yu kopyala</button>
-<p class="mut" style="font-size:14px;margin-top:12px">Bio'daki Google araması linki yerine QR menüyü, yol tarifini ve paket servis linklerini bir arada toplayan bir link sayfası öneriyoruz. Çalışma saatlerinizi ve paket servis platformlarınızı bizimle paylaşmanız yeterli.</p>
+<p class="mut" style="font-size:14px;margin-top:12px">Bio'yu kısa ve net tutuyoruz. Adres, çalışma saatleri, QR menü ve sipariş linkleri bio'daki tek bir link sayfasında toplanıyor.</p>
 </div>
 <div>
 <h3>Öne çıkanlar</h3>
-<p class="mut">Tüm kapakları aynı stilde yeniden tasarlıyoruz: zümrüt yeşili zemin, turuncu çizgi ikon.</p>
-<div class="hlrow" id="hlBig" style="margin-top:14px"></div>
+<p class="mut">Tüm kapaklar tek stilde olacak. Size dört seçenek sunuyoruz, önerimiz ilk sıradaki.</p>
+<div id="hlOpts" style="margin-top:14px"></div>
 <h3 style="margin-top:26px">Mevcut → hedef</h3>
 <table class="stack"><thead><tr><th>Şu an</th><th>Yeni tema</th></tr></thead><tbody id="diff"></tbody></table>
 </div>
@@ -347,9 +347,14 @@ pin:'<path d="M0 14C-9 3-10-2-10-5a10 10 0 0 1 20 0c0 3-1 8-10 19zM0-5h.1"/>',
 card:'<path d="M-14-9h28v18h-28zM-14-3h28M-9 4h6"/>'
 };
 const hl=[['Menü','menu'],['Makarna','pasta'],['Kampanya','tag'],['Sizden','heart'],['Mekân','pin'],['Yemek kartı','card']];
-const hlSvg=k=>`<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="22" fill="#13513B" stroke="#EF5B24" stroke-width="1.5"/><g fill="none" stroke="#EF5B24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</g></svg>`;
-$('hlMini').innerHTML=hl.slice(0,5).map(([n,k])=>`<div>${hlSvg(k)}${n}</div>`).join('');
-$('hlBig').innerHTML=hl.map(([n,k])=>`<div>${hlSvg(k)}${n}</div>`).join('');
+const hlSvg=(k,bg,fg,ring)=>`<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="22" fill="${bg}" stroke="${ring}" stroke-width="1.5"/><g fill="none" stroke="${fg}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</g></svg>`;
+const hlVar=[
+['A · Turuncu zemin, parmesan çizgi',true,'Grid\'deki turuncu posterlerle aynı ailede. Profilde ilk bakışta fark edilir, logonun rengini taşır.','#EF5B24','#F4ECD8','#EF5B24'],
+['B · Zümrüt zemin, turuncu çizgi',false,'Dükkânın kendi rengi. Daha sakin ve tutarlı bir görünüm.','#13513B','#EF5B24','#13513B'],
+['C · Parmesan zemin, zümrüt çizgi',false,'Açık ve ferah. Minimal bir profil isterseniz ideal.','#F4ECD8','#13513B','#13513B'],
+['D · Kömür zemin, cheddar çizgi',false,'Gece havası. Daha premium ve sert bir duruş.','#121412','#F4B23E','#121412']];
+$('hlMini').innerHTML=hl.slice(0,5).map(([n,k])=>`<div>${hlSvg(k,'#EF5B24','#F4ECD8','#EF5B24')}${n}</div>`).join('');
+$('hlOpts').innerHTML=hlVar.map(([t,rec,d,bg,fg,ring])=>`<div class="hlopt"><h4>${t}${rec?'<span>ÖNERİMİZ</span>':''}</h4><p>${d}</p><div class="hlrow">${hl.map(([n,k])=>`<div>${hlSvg(k,bg,fg,ring)}${n}</div>`).join('')}</div></div>`).join('');
 
 const sw=[['#13513B','Fayans zümrüdü','Ana zemin: dükkândaki fayansların rengi, öne çıkan kapakları'],['#0D3A2A','Koyu zümrüt','Kartlar, gölgeler, ikincil zemin'],['#EF5B24','Alev turuncu','Poster zeminleri, başlık vurgusu, fiyat'],['#F4B23E','Cheddar','Sadece küçük detaylar: fiyat etiketi, Rubik Dirt gönderileri'],['#F4ECD8','Parmesan krem','Yeşil üstüne yazı, açık poster zemini'],['#121412','Kömür','Gece çekimleri, Reels kapak zemini']];
 $('sw').innerHTML=sw.map(([h,n,u])=>`<div><i style="background:${h}"></i><p><b>${n}</b><code>${h}</code><br>${u}</p></div>`).join('');
@@ -381,7 +386,7 @@ $('aud').innerHTML=aud.map(([h,t])=>`<div class="card"><h3>${h}</h3><p style="ma
 const heads=[['Sektörün Alfası.','Panorama, imza poster'],['Önce Alpha, sonra diyet.','Burger gönderisi'],['Burger mı, makarna mı? İkisi de.','Konsept gönderisi'],['Pazartesi sendromuna parmesan.','Haftalık makarna'],['Sürü halinde gelin.','Aile menüsü, hafta sonu'],['Öğle arası alfası.','Çalışanlar, yemek kartı'],['El yapımı. Acele yok, bekleme de yok.','Ürün, mutfak'],['Parmesan yağmuru başladı.','Makarna Reels kapağı']];
 $('heads').innerHTML=heads.map(([q,s])=>`<div><q>${q}</q><small>${s}</small></div>`).join('');
 
-const diff=[['Her gönderi farklı tarzda','Tek ışık, tek ön ayar, tek font sistemi'],['Makarna neredeyse hiç görünmüyor','İçeriğin %15\'i makarna, ayrı bir öne çıkan'],['Logo turuncu, mekân yeşil, birbirinden kopuk','Yeşil zemin ve turuncu vurgu tek sistemde'],['Bio\'da adres ve saat yok','Konum, saat, yemek kartı bilgisi, link sayfası'],['2 öne çıkan, farklı stillerde','6 öne çıkan, tek stilde']];
+const diff=[['Her gönderi farklı tarzda','Tek ışık, tek ön ayar, tek font sistemi'],['Makarna neredeyse hiç görünmüyor','İçeriğin %15\'i makarna, ayrı bir öne çıkan'],['Logo turuncu, mekân yeşil, birbirinden kopuk','Yeşil zemin ve turuncu vurgu tek sistemde'],['Bio\'da adres ve saat yok, link bir Google araması','Kısa bio, tüm bilgiler tek link sayfasında'],['2 öne çıkan, farklı stillerde','6 öne çıkan, tek stilde']];
 $('diff').innerHTML=diff.map(([a,b])=>`<tr><td data-l="Şu an">${a}</td><td data-l="Yeni tema"><b style="white-space:normal">${b}</b></td></tr>`).join('');
 
 $('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('bioText').textContent);b.textContent='Kopyalandı'}catch(e){b.textContent='Kopyalanamadı, metni seçip kopyalayın'}setTimeout(()=>b.textContent='Bio\'yu kopyala',2200)});
