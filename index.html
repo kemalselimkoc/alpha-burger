@@ -110,6 +110,27 @@ td b{white-space:nowrap}
 .heads div{background:var(--ink);border-radius:10px;padding:18px 18px 16px}
 .heads q{display:block;font:800 18px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;quotes:none;color:var(--cr);margin-bottom:8px}
 .heads small{color:var(--mut);font-size:13px}
+.ink .heads div,.ink .tone div,.ink .form div{background:#1c1f1c}
+.tone,.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.tone div,.form div{background:var(--g7);border-radius:12px;padding:18px}
+.tone p{margin:0 0 10px;font-size:15px}
+.tone span{display:block;font-size:14px;padding:7px 0 0 22px;position:relative;line-height:1.4}
+.tone span::before{position:absolute;left:0;top:7px;font-weight:700}
+.tone .y::before{content:"✓";color:#5FC79A}
+.tone .n{color:var(--mut)}.tone .n::before{content:"✕";color:var(--or)}
+.form code{display:block;font:700 19px/1.2 "Barlow Condensed",sans-serif;color:var(--ye);margin-bottom:10px}
+.form q{display:block;quotes:none;font:800 15px/1.3 Unbounded,sans-serif;letter-spacing:-.02em;color:var(--cr);margin-top:6px}
+.ph{background:#EF5B2433;color:var(--ye);border-radius:3px;padding:0 4px;font-style:normal;white-space:nowrap}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.caps h4{margin:0 0 8px;font:700 15px/1.2 "Barlow Condensed",sans-serif;color:var(--ye);letter-spacing:.04em;text-transform:uppercase}
+.cap{background:#0b0c0b;border-radius:12px;padding:14px 18px 16px;font-size:15px;line-height:1.55;color:#eee}
+.cap header{display:flex;align-items:center;gap:9px;margin-bottom:10px;font:600 14px/1 Barlow,sans-serif}
+.cap header i{width:28px;height:28px;border-radius:50%;background:var(--or);display:grid;place-items:center;font:900 13px/1 Unbounded,sans-serif;color:var(--cr);font-style:normal}
+.cap p{white-space:pre-line;margin:0;max-width:none}
+.cap .tg{color:#8DB4F0}
+.chips{margin-top:8px}
+.chips span{display:inline-block;background:#ffffff12;border:1px solid #ffffff22;padding:7px 12px;border-radius:999px;margin:0 6px 8px 0;font-size:14px}
+.chips.tags span{color:#8DB4F0}
 .bio{background:#0b0c0b;color:#eee;border-radius:12px;padding:18px 20px;font-size:15px;line-height:1.6;white-space:pre-line;font-family:Barlow,sans-serif}
 .btn{appearance:none;border:0;background:var(--or);color:var(--ink);font:700 15px/1 "Barlow Condensed",sans-serif;padding:13px 18px;border-radius:6px;cursor:pointer;min-height:44px;margin-top:12px}
 .btn:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
@@ -183,7 +204,7 @@ footer b{color:var(--cr)}
 </svg>
 
 <nav aria-label="Bölümler"><div class="scroll">
-<a href="#grid">Grid</a><a href="#renk">Renk</a><a href="#yazi">Yazı</a><a href="#desen">Desen</a><a href="#ikon">İkonlar</a><a href="#uygulama">Uygulamalar</a><a href="#kurgu">Grid kuralı</a><a href="#cekim">Çekim</a><a href="#icerik">İçerik planı</a><a href="#basliklar">Başlıklar</a><a href="#profil">Profil</a>
+<a href="#grid">Grid</a><a href="#renk">Renk</a><a href="#yazi">Yazı</a><a href="#desen">Desen</a><a href="#ikon">İkonlar</a><a href="#uygulama">Uygulamalar</a><a href="#kurgu">Grid kuralı</a><a href="#cekim">Çekim</a><a href="#icerik">İçerik planı</a><a href="#metin">Metinler</a><a href="#caption">Caption</a><a href="#profil">Profil</a>
 </div></nav>
 
 <header class="band" id="grid">
@@ -223,9 +244,9 @@ footer b{color:var(--cr)}
 <div class="t"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#121412"/><rect width="300" height="400" fill="url(#glow)"/><use href="#pasta" transform="translate(150 260) scale(1.5)"/><path d="M196 40c0 40-10 80-30 120" stroke="#F2C462" stroke-width="5" fill="none"/></svg><span class="chip">Reels · çatal sarma, yavaş çekim</span></div>
 
 <div class="t"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#5a3a22"/><circle cx="150" cy="200" r="120" fill="#121412"/><use href="#pasta" transform="translate(150 210) scale(1.25)"/><circle cx="60" cy="70" r="26" fill="#F4ECD8" opacity=".9"/></svg><span class="chip">Fotoğraf · makarna, tepeden</span></div>
-<div class="t"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Poster: Burger mı makarna mı? İkisi de.">
+<div class="t"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Poster: Burger mi makarna mı? İkisi de.">
 <rect width="300" height="400" fill="#EF5B24"/>
-<text font-family="Unbounded,Arial Black,sans-serif" font-weight="800" font-size="27" letter-spacing="-1" fill="#121412"><tspan x="22" y="78">Burger mı,</tspan><tspan x="22" y="114">makarna mı?</tspan></text>
+<text font-family="Unbounded,Arial Black,sans-serif" font-weight="800" font-size="27" letter-spacing="-1" fill="#121412"><tspan x="22" y="78">Burger mi,</tspan><tspan x="22" y="114">makarna mı?</tspan></text>
 <text x="22" y="182" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="40" letter-spacing="-1.5" fill="#F4ECD8">İkisi de.</text>
 <use href="#burger" transform="translate(90 320) scale(.8)"/><use href="#pasta" transform="translate(220 330) scale(.75)"/>
 </svg></div>
@@ -499,11 +520,68 @@ footer b{color:var(--cr)}
 </div>
 </section>
 
-<section class="band ink" id="basliklar">
+<section class="band ink" id="metin">
 <div class="wrap">
-<h2>Poster başlık havuzu</h2>
-<p class="mut">Ton: kendinden emin, esprili ve sıcak, ama kibirli değil. Rakip markaların adını kullanmıyoruz.</p>
-<div class="heads" id="heads" style="margin-top:18px"></div>
+<h2>Metinler ve başlıklar</h2>
+<p class="mut">Alpha'nın sesi her yerde aynı olmalı: posterde, caption'da, hikâyede ve yorum cevabında. Bu bölümde o sesin kurallarını ve hazır kalıpları topladık. <em class="ph">[köşeli parantez]</em> içindeki yerleri sizden alacağımız bilgilerle dolduracağız.</p>
+
+<h3 style="margin-top:28px">Ses tonu</h3>
+<div class="tone" id="tone" style="margin-top:12px"></div>
+
+<h3 style="margin-top:36px">Yazım kuralları</h3>
+<table class="stack"><thead><tr><th>Konu</th><th>Böyle yazıyoruz</th><th>Böyle yazmıyoruz</th></tr></thead><tbody id="spell"></tbody></table>
+
+<h3 style="margin-top:36px">Başlık formülleri</h3>
+<p class="mut">Poster başlıkları en fazla 6 kelime ve noktayla bitiyor. Yeni başlık yazarken bu beş kalıptan birini kullanıyoruz.</p>
+<div class="form" id="form" style="margin-top:12px"></div>
+
+<h3 style="margin-top:36px">Başlık havuzu</h3>
+<p class="mut">İlk aylar için hazır başlıklar. Altlarında hangi gönderide kullanılacakları yazıyor.</p>
+<div class="heads" id="heads" style="margin-top:12px"></div>
+</div>
+</section>
+
+<section class="band" id="caption">
+<div class="wrap">
+<h2>Caption, çağrı ve cevaplar</h2>
+<div class="three" style="margin-top:18px">
+<div class="card"><div class="num">1</div><h3>Kanca</h3><p style="margin:0">İlk satır akışta görünen tek satır. Posterin başlığını tekrar ediyor ya da bir soru soruyor.</p></div>
+<div class="card"><div class="num">2</div><h3>Gövde</h3><p style="margin:0">En fazla iki cümle: karede ne var ve neden güzel. Ürün bilgisi sadece onayladığınız menüden yazılıyor.</p></div>
+<div class="card"><div class="num">3</div><h3>Çağrı ve bilgi</h3><p style="margin:0">Tek bir çağrı, 📍 Polatlı ve 3–5 hashtag. Her gönderide tek çağrı var, ikisi birden olmuyor.</p></div>
+</div>
+
+<h3 style="margin-top:36px">Örnek caption'lar</h3>
+<div class="caps" id="caps" style="margin-top:12px"></div>
+
+<div class="two" style="margin-top:36px">
+<div>
+<h3>Çağrı kütüphanesi</h3>
+<div id="cta"></div>
+</div>
+<div>
+<h3>Hashtag seti</h3>
+<p class="mut" style="font-size:15px">Her gönderide 3–5 etiket, caption'ın sonunda. Marka etiketleri sabit, diğerleri içeriğe göre seçiliyor.</p>
+<div id="tags"></div>
+<p class="mut" style="font-size:14px;margin-top:6px">Tek istisna: <b>#polatli</b> yazımını da arada kullanıyoruz, çünkü aramaların bir kısmı Türkçe karaktersiz yapılıyor.</p>
+</div>
+</div>
+
+<div class="two" style="margin-top:36px">
+<div>
+<h3>Hikâye metinleri</h3>
+<table class="stack"><thead><tr><th>Çıkartma</th><th>Metin</th></tr></thead><tbody id="story"></tbody></table>
+</div>
+<div>
+<h3>Yorum ve mesaj cevapları</h3>
+<table class="stack"><thead><tr><th>Durum</th><th>Cevap</th></tr></thead><tbody id="reply"></tbody></table>
+<p class="mut" style="font-size:14px;margin-top:10px">Yorumlara aynı gün, mesajlara 2 saat içinde dönüyoruz. Cevaplar kopyala-yapıştır gibi durmasın diye kişinin yazdığına bir kelimeyle değiniyoruz. Şikâyetleri yorumda tartışmıyoruz, mesaja taşıyoruz.</p>
+</div>
+</div>
+
+<div class="two" style="margin-top:36px">
+<div><h3>Kullandığımız kelimeler</h3><ul class="ok" id="wok"></ul></div>
+<div><h3>Kullanmadığımız kelimeler</h3><ul class="no" id="wno"></ul></div>
+</div>
 </div>
 </section>
 
@@ -603,8 +681,96 @@ $('week').innerHTML=week.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Gün','Form
 const aud=[['Aileler','Hafta sonu aile masası, çocukların tepkileri, paylaşmalık menü. Mesajımız: "Sürü halinde gelin."'],['Çalışanlar','Öğle arası hızlı servis, yemek kartlarının geçtiği bilgisi, cuma Reels\'i. Mesajımız: "Öğle arası alfası."'],['Öğrenciler','Trend Reels, sınav haftası içerikleri, öğrenci menüsü önerimiz (onayınıza bağlı). Mesajımız: fiyat-performans.']];
 $('aud').innerHTML=aud.map(([h,t])=>`<div class="card"><h3>${h}</h3><p style="margin:0">${t}</p></div>`).join('');
 
-const heads=[['Sektörün Alfası.','Panorama, imza poster'],['Önce Alpha, sonra diyet.','Burger gönderisi'],['Burger mı, makarna mı? İkisi de.','Konsept gönderisi'],['Pazartesi sendromuna parmesan.','Haftalık makarna'],['Sürü halinde gelin.','Aile menüsü, hafta sonu'],['Öğle arası alfası.','Çalışanlar, yemek kartı'],['El yapımı. Acele yok, bekleme de yok.','Ürün, mutfak'],['Parmesan yağmuru başladı.','Makarna Reels kapağı']];
+const heads=[['Sektörün Alfası.','Panorama, imza poster'],['Önce Alpha, sonra diyet.','Burger gönderisi'],['Burger mi, makarna mı? İkisi de.','Konsept gönderisi'],['Pazartesi sendromuna parmesan.','Haftalık makarna'],['Sürü halinde gelin.','Aile menüsü, hafta sonu'],['Öğle arası alfası.','Çalışanlar, yemek kartı'],['El yapımı. Acele yok, bekleme de yok.','Ürün, mutfak'],['Parmesan yağmuru başladı.','Makarna Reels kapağı'],['Önce Alpha, sonra ders.','Öğrenci, sınav haftası'],['Cuma akşamı alfası.','Hafta sonu çağrısı'],['Peynir eridi, bahane bitti.','Burger Reels kapağı'],['Bugün kim ısmarlıyor?','Arkadaş masası, etkileşim'],['Bir ısırık, tam alfa.','Ürün yakın çekim'],['Sınav stresine sıcak burger.','Öğrenci']];
 $('heads').innerHTML=heads.map(([q,s])=>`<div><q>${q}</q><small>${s}</small></div>`).join('');
+
+const ph=t=>t.replace(/\[([^\]]+)\]/g,'<em class="ph">[$1]</em>');
+const tone=[
+['Kendinden emin','Alfa olduğumuzu söylüyoruz, kanıtını tabakta gösteriyoruz.','Sektörün Alfası.','Şehrin en iyi burgeri biziz, başka yere gitmeyin!'],
+['Esprili','Bir göz kırpma yetiyor, stand-up yapmıyoruz.','Önce Alpha, sonra diyet.','Diyet mi? 😂😂😂 Biz burgerciyiz 🤣'],
+['Sıcak','Masasına davet eden bir esnaf gibi konuşuyoruz.','Masanız hazır, gelin.','Değerli müşterilerimizin teşriflerini bekleriz.'],
+['Net','Fiyat, saat ve adres süssüz, açık yazılıyor.','[saat] arası açığız.','Gün boyu lezzet yolculuğunda sizlerleyiz!']];
+$('tone').innerHTML=tone.map(([h,d,y,n])=>`<div><h3>${h}</h3><p>${d}</p><span class="y">${ph(y)}</span><span class="n">${n}</span></div>`).join('');
+
+const spell=[
+['Marka adı','Alpha Burger &amp; Makarna, kısaca <b>Alpha</b>','Alfa Burger, alphaburger, caption\'da ALPHA BURGER'],
+['Slogan','<b>Sektörün Alfası.</b> Türkçe "Alfa", sonunda nokta','Sektörün Alphası, SEKTÖRÜN ALFASI!!!'],
+['Hitap','<b>Siz</b>: aileye, arkadaş masasına, ofis ekibine sesleniyoruz','Aynı metinde sen ve siz, resmî "sizler"'],
+['Büyük harf','Posterde Unbounded ile tamamı büyük, caption\'da normal cümle düzeni','Caption\'ı tamamen büyük harfle yazmak'],
+['Türkçe karakter','İ, ı, ş, ğ, ç, ö, ü her yerde','Polatli, Sektorun Alfasi'],
+['Emoji','Caption başına en fazla 2: 🍔 🍝 🔥 📍 🧡','Her satıra emoji, yüz emojisi yağmuru'],
+['Fiyat','<b>000 TL</b>, rakamla TL arasında boşluk','₺000, 000tl, "uygun fiyat" deyip rakam vermemek'],
+['Rakipler','Ad yok, karşılaştırma yok','"Falancadan daha ucuz"']];
+$('spell').innerHTML=spell.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Konu','Böyle yazıyoruz','Böyle yazmıyoruz'][i]}"${i==2?' class="mut"':''}>${i?c:'<b>'+c+'</b>'}</td>`).join('')}</tr>`).join('');
+
+const form=[
+['Önce [biz], sonra [hayat].',['Önce Alpha, sonra diyet.','Önce Alpha, sonra ders.']],
+['[A] mi, [B] mı? İkisi de.',['Burger mi, makarna mı? İkisi de.']],
+['[An] alfası.',['Öğle arası alfası.','Cuma akşamı alfası.']],
+['[Dert]e [çare].',['Pazartesi sendromuna parmesan.','Sınav stresine sıcak burger.']],
+['Kısa davet.',['Sürü halinde gelin.','Masanız hazır, gelin.']]];
+$('form').innerHTML=form.map(([f,ex])=>`<div><code>${f}</code>${ex.map(e=>`<q>${e}</q>`).join('')}</div>`).join('');
+
+const T=s=>`<span class="tg">${s}</span>`;
+const caps=[
+['Burger yakın çekim',`Peynir eridi, bahane bitti. 🔥
+El yapımı burgerimiz sıcak sıcak tezgâhta. Ekmek yeni kızardı, peynir yeni eridi.
+Bu akşam masanız hazır.
+📍 Polatlı
+${T('#alphaburger #sektörünalfası #polatlı #polatlıburger')}`],
+['Makarna',`Pazartesi sendromuna parmesan. 🍝
+Haftaya iyi başlamanın en kısa yolu: parmesan makarna. Çatal sizden, parmesan bizden.
+Öğle arasında uğrayın.
+📍 Polatlı
+${T('#alphaburger #polatlı #makarna #parmesanmakarna')}`],
+['Aile, hafta sonu',`Sürü halinde gelin.
+Hafta sonu masası kalabalık olsun: burger sevenler, makarna sevenler, ikisini birden isteyenler.
+Bunu kiminle yersiniz? Etiketleyin.
+📍 Polatlı · [saat]
+${T('#alphaburger #sektörünalfası #polatlı #polatlıyemek')}`],
+['Öğrenci',`Önce Alpha, sonra ders. 📚
+Sınav haftası uzun, mola kısa. Doyuran ve cebi yormayan bir mola için buradayız.
+Ders arkadaşınıza gönderin.
+📍 Polatlı
+${T('#alphaburger #polatlı #polatli #polatlıburger')}`],
+['Mutfak Reels',`El yapımı. Acele yok, bekleme de yok.
+Burgerinizin tezgâha kadar yolculuğu 15 saniyede.
+Hangi an favoriniz? Yorumlara yazın.
+📍 Polatlı
+${T('#alphaburger #sektörünalfası #polatlı #burger')}`]];
+$('caps').innerHTML=caps.map(([h,t])=>`<div><h4>${h}</h4><div class="cap"><header><i>α</i>alpha.burgerr</header><p>${ph(t)}</p></div></div>`).join('');
+
+const chip=(a,cls)=>`<div class="chips${cls?' '+cls:''}">${a.map(t=>`<span>${ph(t)}</span>`).join('')}</div>`;
+const cta=[
+['Mekâna davet',['Masanız hazır, gelin.','Bu akşam Alpha\'da buluşalım.','Öğle arasında uğrayın.','Yolunuz düşerse durun.']],
+['Etkileşim',['Burger mi, makarna mı? Yorumlara yazın.','Bunu kiminle yersiniz? Etiketleyin.','Bir emojiyle puanlayın: 🔥 mu, 🔥🔥🔥 mü?']],
+['Kaydet ve gönder',['Öğle arası ekibinize gönderin.','Hafta sonu planına kaydedin.']],
+['Sipariş',['Menü ve sipariş için bio\'daki link.','Paket sipariş: [telefon / platform]']]];
+$('cta').innerHTML=cta.map(([h,a])=>`<p class="mut" style="margin:14px 0 0;font-size:14px;font-weight:600">${h}</p>${chip(a)}`).join('');
+const tags=[['Marka · her gönderide',['#alphaburger','#sektörünalfası']],['Yerel',['#polatlı','#polatlıburger','#polatlıyemek']],['Ürün',['#burger','#makarna','#parmesanmakarna']]];
+$('tags').innerHTML=tags.map(([h,a])=>`<p class="mut" style="margin:14px 0 0;font-size:14px;font-weight:600">${h}</p>${chip(a,'tags')}`).join('');
+
+const story=[
+['Anket','Bugün hangisi? → 🍔 Burger / 🍝 Makarna'],
+['Anket','Peynir ekstra mı? → Evet / Kesinlikle evet'],
+['Emoji kaydırıcı','Bu kare ne kadar acıktırdı? 🤤'],
+['Soru kutusu','Ayın burgeri ne olsun? Fikrinizi yazın.'],
+['Geri sayım','Ayın burgeri geliyor.'],
+['Günün menüsü','Bugün tezgâhta: [ürün]'],
+['Müşteri paylaşımı','Afiyet olsun @kullanıcı 🧡 Yine bekleriz.']];
+$('story').innerHTML=story.map(([a,b])=>`<tr><td data-l="Çıkartma"><b>${a}</b></td><td data-l="Metin">${ph(b)}</td></tr>`).join('');
+
+const reply=[
+['Övgü','Afiyet olsun! 🧡 Yine bekleriz.'],
+['Fiyat sorusu','Güncel menü ve fiyatlar bio\'daki linkte. Sorunuz olursa buradayız.'],
+['Adres, saat','Polatlı, [adres]. [saat] arası açığız. Konum bio\'daki linkte 📍'],
+['Sipariş','Paket sipariş için: [telefon / platform].'],
+['Kampanya','Güncel kampanyalar "Kampanya" öne çıkanında.'],
+['Şikâyet','Bunu duyduğumuza üzüldük. Detayları mesajla yazar mısınız? Hemen ilgileniyoruz.']];
+$('reply').innerHTML=reply.map(([a,b])=>`<tr><td data-l="Durum"><b>${a}</b></td><td data-l="Cevap">${ph(b)}</td></tr>`).join('');
+
+$('wok').innerHTML=['<b>alfa</b>, <b>sürü</b>: markanın kendi kelimeleri','<b>masa</b>, <b>ısırık</b>, <b>mola</b>: davet eden kelimeler','<b>el yapımı</b>, <b>eriyen</b>, <b>çıtır</b>, <b>sıcak sıcak</b>: ürünü anlatan kelimeler','<b>parmesan yağmuru</b>: makarnanın imza ifadesi'].map(t=>`<li>${t}</li>`).join('');
+$('wno').innerHTML=['"Efsane", "lezzet şöleni", "damak çatlatan": herkesin kullandığı klişeler','"En ucuz", "bedava": fiyat-performansı ucuzluğa indirger','"%100 doğal", "katkısız": belgelenmeden yazılmaz','Rakip markaların adları'].map(t=>`<li>${t}</li>`).join('');
 
 const diff=[['Her gönderi farklı tarzda','Tek ışık, tek ön ayar, tek font sistemi'],['Makarna neredeyse hiç görünmüyor','İçeriğin %15\'i makarna, ayrı bir öne çıkan'],['Logo turuncu, mekân yeşil, birbirinden kopuk','Yeşil zemin ve turuncu vurgu tek sistemde'],['Bio\'da adres ve saat yok, link bir Google araması','Kısa bio, tüm bilgiler tek link sayfasında'],['2 öne çıkan, farklı stillerde','6 öne çıkan, tek stilde']];
 $('diff').innerHTML=diff.map(([a,b])=>`<tr><td data-l="Şu an">${a}</td><td data-l="Yeni tema"><b style="white-space:normal">${b}</b></td></tr>`).join('');
