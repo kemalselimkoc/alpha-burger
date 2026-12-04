@@ -675,10 +675,10 @@ $('mix').innerHTML=mix.map(([n,v])=>`<div><b style="font-weight:500">${n}</b><sp
 const week=[['Pazartesi','Reels','Mutfaktan: köfte basma, parmesan rendeleme'],['Çarşamba','Gönderi','Poster serisi, başlık havuzundan'],['Cuma','Reels','Hafta sonu çağrısı: arkadaş ya da aile masası'],['Cumartesi','Karusel','Ürün tanıtımı: bir burger, bir makarna'],['Her gün','Hikâye','Günün menüsü, anketler, müşteri paylaşımları']];
 $('week').innerHTML=week.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Gün','Format','Ne paylaşılır'][i]}">${i==0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('');
 
-const aud=[['Aileler','Hafta sonu aile masası, çocukların tepkileri, paylaşmalık menü. Mesajımız: "Sürü halinde gelin."'],['Çalışanlar','Öğle arası hızlı servis, Ticket geçtiği bilgisi, cuma Reels\'i. Mesajımız: "Öğle arası alfası."'],['Öğrenciler','Trend Reels, sınav haftası içerikleri, öğrenci menüsü önerimiz (onayınıza bağlı). Mesajımız: fiyat-performans.']];
+const aud=[['Aileler','Hafta sonu aile masası, çocukların tepkileri, paylaşmalık menü. Mesajımız: "Kalabalık gelin, masa hazır."'],['Çalışanlar','Öğle arası hızlı servis, Ticket geçtiği bilgisi, cuma Reels\'i. Mesajımız: "Öğle arası alfası."'],['Öğrenciler','Trend Reels, sınav haftası içerikleri, öğrenci menüsü önerimiz (onayınıza bağlı). Mesajımız: fiyat-performans.']];
 $('aud').innerHTML=aud.map(([h,t])=>`<div class="card"><h3>${h}</h3><p style="margin:0">${t}</p></div>`).join('');
 
-const heads=[['Sektörün Alfası.','Panorama, imza poster'],['Önce Alpha, sonra diyet.','Burger gönderisi'],['Burger mi, makarna mı? İkisi de.','Konsept gönderisi'],['Pazartesi sendromuna parmesan.','Haftalık makarna'],['Sürü halinde gelin.','Aile menüsü, hafta sonu'],['Öğle arası alfası.','Çalışanlar, yemek kartı'],['El yapımı. Acele yok, bekleme de yok.','Ürün, mutfak'],['Parmesan yağmuru başladı.','Makarna Reels kapağı'],['Önce Alpha, sonra ders.','Öğrenci, sınav haftası'],['Cuma akşamı alfası.','Hafta sonu çağrısı'],['Peynir eridi, bahane bitti.','Burger Reels kapağı'],['Bugün kim ısmarlıyor?','Arkadaş masası, etkileşim'],['Bir ısırık, tam alfa.','Ürün yakın çekim'],['Sınav stresine sıcak burger.','Öğrenci']];
+const heads=[['Sektörün Alfası.','Panorama, imza poster'],['Önce Alpha, sonra diyet.','Burger gönderisi'],['Burger mi, makarna mı? İkisi de.','Konsept gönderisi'],['Pazartesi sendromuna parmesan.','Haftalık makarna'],['Kalabalık gelin, masa hazır.','Aile menüsü, hafta sonu'],['Öğle arası alfası.','Çalışanlar, yemek kartı'],['El yapımı. Acele yok, bekleme de yok.','Ürün, mutfak'],['Parmesan yağmuru başladı.','Makarna Reels kapağı'],['Önce Alpha, sonra ders.','Öğrenci, sınav haftası'],['Cuma akşamı alfası.','Hafta sonu çağrısı'],['Peynir eridi, bahane bitti.','Burger Reels kapağı'],['Bugün kim ısmarlıyor?','Arkadaş masası, etkileşim'],['Bir ısırık, tam alfa.','Ürün yakın çekim'],['Sınav stresine sıcak burger.','Öğrenci']];
 $('heads').innerHTML=heads.map(([q,s])=>`<div><q>${q}</q><small>${s}</small></div>`).join('');
 
 const ph=t=>t.replace(/\[([^\]]+)\]/g,'<em class="ph">[$1]</em>');
@@ -705,7 +705,7 @@ const form=[
 ['[A] mi, [B] mı? İkisi de.',['Burger mi, makarna mı? İkisi de.']],
 ['[An] alfası.',['Öğle arası alfası.','Cuma akşamı alfası.']],
 ['[Dert]e [çare].',['Pazartesi sendromuna parmesan.','Sınav stresine sıcak burger.']],
-['Kısa davet.',['Sürü halinde gelin.','Masanız hazır, gelin.']]];
+['Kısa davet.',['Kalabalık gelin, masa hazır.','Ekibi toplayın, gelin.']]];
 $('form').innerHTML=form.map(([f,ex])=>`<div><code>${f}</code>${ex.map(e=>`<q>${e}</q>`).join('')}</div>`).join('');
 
 const T=s=>`<span class="tg">${s}</span>`;
@@ -720,8 +720,8 @@ Haftaya iyi başlamanın en kısa yolu: parmesan makarna. Çatal sizden, parmesa
 Öğle arasında uğrayın.
 📍 Polatlı
 ${T('#alphaburger #polatlı #makarna #parmesanmakarna')}`],
-['Aile, hafta sonu',`Sürü halinde gelin.
-Hafta sonu masası kalabalık olsun: burger sevenler, makarna sevenler, ikisini birden isteyenler.
+['Aile, hafta sonu',`Kalabalık gelin, masa hazır.
+Hafta sonu masası büyük olsun: burger sevenler, makarna sevenler, ikisini birden isteyenler.
 Bunu kiminle yersiniz? Etiketleyin.
 📍 Polatlı · [saat]
 ${T('#alphaburger #sektörünalfası #polatlı #polatlıyemek')}`],
@@ -766,7 +766,7 @@ const reply=[
 ['Şikâyet','Bunu duyduğumuza üzüldük. Detayları mesajla yazar mısınız? Hemen ilgileniyoruz.']];
 $('reply').innerHTML=reply.map(([a,b])=>`<tr><td data-l="Durum"><b>${a}</b></td><td data-l="Cevap">${ph(b)}</td></tr>`).join('');
 
-$('wok').innerHTML=['<b>alfa</b>, <b>sürü</b>: markanın kendi kelimeleri','<b>masa</b>, <b>ısırık</b>, <b>mola</b>: davet eden kelimeler','<b>el yapımı</b>, <b>eriyen</b>, <b>çıtır</b>, <b>sıcak sıcak</b>: ürünü anlatan kelimeler','<b>parmesan yağmuru</b>: makarnanın imza ifadesi'].map(t=>`<li>${t}</li>`).join('');
+$('wok').innerHTML=['<b>alfa</b>: markanın kendi kelimesi','<b>masa</b>, <b>ısırık</b>, <b>mola</b>: davet eden kelimeler','<b>el yapımı</b>, <b>eriyen</b>, <b>çıtır</b>, <b>sıcak sıcak</b>: ürünü anlatan kelimeler','<b>parmesan yağmuru</b>: makarnanın imza ifadesi'].map(t=>`<li>${t}</li>`).join('');
 $('wno').innerHTML=['"Efsane", "lezzet şöleni", "damak çatlatan": herkesin kullandığı klişeler','"En ucuz", "bedava": fiyat-performansı ucuzluğa indirger','"%100 doğal", "katkısız": belgelenmeden yazılmaz','Rakip markaların adları'].map(t=>`<li>${t}</li>`).join('');
 
 const diff=[['Her gönderi farklı tarzda','Tek ışık, tek ön ayar, tek font sistemi'],['Makarna neredeyse hiç görünmüyor','İçeriğin %15\'i makarna, ayrı bir öne çıkan'],['Logo turuncu, mekân yeşil, birbirinden kopuk','Yeşil zemin ve turuncu vurgu tek sistemde'],['Bio\'da adres ve saat yok, link bir Google araması','Bio\'da konum, saat ve Ticket; menü ve sipariş tek link sayfasında'],['2 öne çıkan, farklı stillerde','6 öne çıkan, tek stilde']];
@@ -778,7 +778,7 @@ const bios=[
 🕚 [saat]
 💳 Ticket geçerli
 👇 Menü, konum ve sipariş`],
-['B · Sürü daveti',false,`Polatlı'da sürünün buluşma noktası.
+['B · Buluşma noktası',false,`Polatlı'nın buluşma noktası.
 📍 [adres]
 🕚 [saat] · 💳 Ticket geçerli
 👇 Menü ve konum`],
