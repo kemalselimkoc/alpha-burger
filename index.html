@@ -110,7 +110,30 @@ td b{white-space:nowrap}
 .heads div{background:var(--ink);border-radius:10px;padding:18px 18px 16px}
 .heads q{display:block;font:800 18px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;quotes:none;color:var(--cr);margin-bottom:8px}
 .heads small{color:var(--mut);font-size:13px}
-.ink .heads div,.ink .tone div,.ink .form div{background:#1c1f1c}
+.ink .heads div,.ink .tone div,.ink .form div,.ink .vals .card,.ink .essence{background:#1c1f1c}
+.essence small,.alfa small{display:block;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ye);margin-bottom:8px}
+.essence p{font:700 clamp(17px,1.7vw,21px)/1.4 Barlow,sans-serif;color:var(--cr);margin-bottom:22px}
+.essence p:last-child{margin:0}
+.essence b{color:var(--or)}
+.alfa div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid #ffffff1a}
+.alfa i{font:900 30px/1 Unbounded,sans-serif;color:var(--or);font-style:normal}
+.alfa p{margin:0;font-size:15px}
+.vals .card h3{display:flex;align-items:center;gap:10px}
+.vals svg{width:30px;height:30px;stroke:var(--or);flex:none}
+.vals p{margin:0;font-size:15px}
+.three.vals{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.sliders div{margin:16px 0 0}
+.sliders header{display:flex;justify-content:space-between;font:600 14px/1 Barlow,sans-serif;font-weight:600;color:var(--mut);margin-bottom:8px}
+.sliders span{display:block;height:6px;border-radius:3px;background:#ffffff1f;position:relative}
+.sliders span::after{content:"";position:absolute;top:50%;left:var(--v);width:18px;height:18px;border-radius:50%;background:var(--or);border:3px solid var(--ink);transform:translate(-50%,-50%)}
+ul.but{list-style:none;padding:0;margin:0}
+ul.but li{padding:12px 0;border-bottom:1px solid #ffffff1a;font-size:16px}
+ul.but b{color:var(--cr)}
+ul.but em{font-style:normal;color:var(--mut)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);border:2px dashed #EF5B2466;border-radius:14px;padding:clamp(18px,2.6vw,30px)}
+.story ol{margin:0;padding-left:22px}
+.story li{padding:6px 0;font-size:15px}
+@media(max-width:640px){.story{grid-template-columns:1fr}}
 .tone,.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .tone div,.form div{background:var(--g7);border-radius:12px;padding:18px}
 .tone p{margin:0 0 10px;font-size:15px}
@@ -204,7 +227,7 @@ footer b{color:var(--cr)}
 </svg>
 
 <nav aria-label="Bölümler"><div class="scroll">
-<a href="#grid">Grid</a><a href="#renk">Renk</a><a href="#yazi">Yazı</a><a href="#desen">Desen</a><a href="#ikon">İkonlar</a><a href="#uygulama">Uygulamalar</a><a href="#kurgu">Grid kuralı</a><a href="#cekim">Çekim</a><a href="#icerik">İçerik planı</a><a href="#metin">Metinler</a><a href="#caption">Caption</a><a href="#profil">Profil</a>
+<a href="#grid">Grid</a><a href="#oz">Marka özü</a><a href="#renk">Renk</a><a href="#yazi">Yazı</a><a href="#desen">Desen</a><a href="#ikon">İkonlar</a><a href="#uygulama">Uygulamalar</a><a href="#kurgu">Grid kuralı</a><a href="#cekim">Çekim</a><a href="#icerik">İçerik planı</a><a href="#metin">Metinler</a><a href="#caption">Caption</a><a href="#profil">Profil</a>
 </div></nav>
 
 <header class="band" id="grid">
@@ -257,6 +280,50 @@ footer b{color:var(--cr)}
 </div>
 </div>
 </header>
+
+<section class="band ink" id="oz">
+<div class="wrap">
+<h2>Marka özü</h2>
+<p class="lede" style="margin-top:6px">"Sektörün Alfası" bir övünme cümlesi değil, bir standart. Renkler, fontlar ve gönderiler değişebilir, bu standart değişmez.</p>
+
+<div class="two" style="margin-top:26px;align-items:start">
+<div class="card essence">
+<small>Konumlandırma</small>
+<p>Polatlı'da büyük zincirlerden daha uygun fiyata, el yapımı burger ve parmesan makarna arayanlar için <b>Alpha</b>: mahalle esnafının sıcaklığını alfa standardıyla buluşturan burgerci.</p>
+<small>Vaadimiz</small>
+<p>Her gelişte aynı lezzet, aynı sıcak karşılama ve cebi yormayan bir hesap.</p>
+</div>
+<div>
+<h3>"Alfa" ne demek?</h3>
+<div class="alfa" id="alfa"></div>
+</div>
+</div>
+
+<h3 style="margin-top:36px">Değerlerimiz</h3>
+<div class="three vals" id="vals" style="margin-top:12px"></div>
+
+<div class="two" style="margin-top:36px;align-items:start">
+<div>
+<h3>Kişilik</h3>
+<p class="mut" style="font-size:15px">Alpha bir insan olsaydı: Polatlı'da herkesin selam verdiği, kendine güvenen, esprili ve sözünü tutan bir esnaf olurdu. Ölçekte yeri şöyle:</p>
+<div class="sliders" id="sliders"></div>
+</div>
+<div>
+<h3>Öyleyiz, ama...</h3>
+<ul class="but" id="but"></ul>
+</div>
+</div>
+
+<div class="story" style="margin-top:36px">
+<div>
+<h3>Hikâyemiz</h3>
+<p>Bu bölümü sizinle yapacağımız kısa bir görüşmeden sonra yazacağız. Hikâyeyi kendimiz uydurmuyoruz: gerçek olan her zaman daha iyi satar. Görüşmede soracağımız sorular yanda.</p>
+<p class="mut" style="font-size:14px;margin:0">Çıkan metin "Mekân" öne çıkanında, masa menüsünün arkasında ve link sayfasında kullanılacak.</p>
+</div>
+<ol id="storyQ"></ol>
+</div>
+</div>
+</section>
 
 <section class="band cream" id="renk">
 <div class="wrap">
@@ -768,6 +835,16 @@ $('reply').innerHTML=reply.map(([a,b])=>`<tr><td data-l="Durum"><b>${a}</b></td>
 
 $('wok').innerHTML=['<b>alfa</b>: markanın kendi kelimesi','<b>masa</b>, <b>ısırık</b>, <b>mola</b>: davet eden kelimeler','<b>el yapımı</b>, <b>eriyen</b>, <b>çıtır</b>, <b>sıcak sıcak</b>: ürünü anlatan kelimeler','<b>parmesan yağmuru</b>: makarnanın imza ifadesi'].map(t=>`<li>${t}</li>`).join('');
 $('wno').innerHTML=['"Efsane", "lezzet şöleni", "damak çatlatan": herkesin kullandığı klişeler','"En ucuz", "bedava": fiyat-performansı ucuzluğa indirger','"%100 doğal", "katkısız": belgelenmeden yazılmaz','Rakip markaların adları'].map(t=>`<li>${t}</li>`).join('');
+
+$('alfa').innerHTML=[['α','<b>İlk tercih.</b> Polatlı\'da "nerede yesek?" sorusunun ilk cevabı.'],['Α','<b>Standardı koyan.</b> Her burger, her tabak aynı özenle çıkar; bugün de yarın da.'],['01','<b>Önde giden.</b> Yeniliği ilk deneyen, trendi takip eden değil başlatan.']].map(([i,t])=>`<div><i>${i}</i><p>${t}</p></div>`).join('');
+
+$('vals').innerHTML=[[12,'El emeği','Burgerler elde hazırlanıyor. Bunu söylemekle yetinmiyor, mutfaktan gösteriyoruz.'],[14,'Dürüst fiyat','Büyük zincirlerden daha uygun, ama ucuz değil. Ödediğiniz paranın karşılığını tabakta görüyorsunuz.'],[16,'Sıcak masa','Aile, öğrenci, ofis ekibi: herkes kendi masasını bulur. Gelen müşteri değil, misafirdir.'],[10,'İstikrar','Pazartesi öğlen de cumartesi akşamı da aynı lezzet. Alfa olmak her gün yeniden kazanılır.']].map(([n,h,t])=>`<div class="card"><h3>${icSvg(ic[n][1])}${h}</h3><p>${t}</p></div>`).join('');
+
+$('sliders').innerHTML=[['Ciddi','Esprili',70],['Lüks','Halktan',72],['Klasik','Modern',65],['Sessiz','İddialı',78]].map(([a,b,v])=>`<div><header><b>${a}</b><b>${b}</b></header><span style="--v:${v}%"></span></div>`).join('');
+
+$('but').innerHTML=[['Kendinden eminiz','kibirli değiliz'],['Uygun fiyatlıyız','ucuz değiliz'],['Hızlıyız','aceleci değiliz'],['Esprililiz','soytarı değiliz'],['Moderniz','soğuk değiliz']].map(([a,b])=>`<li><b>${a}</b>, <em>ama ${b}.</em></li>`).join('');
+
+$('storyQ').innerHTML=['Alpha ne zaman ve kim tarafından kuruldu?','Neden "Alpha" adı? "Sektörün Alfası" sloganı nasıl doğdu?','Burgerin yanına neden makarna? Bu fikir nereden geldi?','Mutfakta sizi farklı kılan bir yöntem ya da tarif var mı? (köfte, sos, ekmek)','Yeşil fayanslı mekânın bir hikâyesi var mı?','Unutamadığınız bir müşteri ya da Polatlı\'dan bir anı?','5 yıl sonra Alpha\'yı nerede görüyorsunuz?'].map(t=>`<li>${t}</li>`).join('');
 
 const diff=[['Her gönderi farklı tarzda','Tek ışık, tek ön ayar, tek font sistemi'],['Makarna neredeyse hiç görünmüyor','İçeriğin %15\'i makarna, ayrı bir öne çıkan'],['Logo turuncu, mekân yeşil, birbirinden kopuk','Yeşil zemin ve turuncu vurgu tek sistemde'],['Bio\'da adres ve saat yok, link bir Google araması','Bio\'da konum, saat ve Ticket; menü ve sipariş tek link sayfasında'],['2 öne çıkan, farklı stillerde','6 öne çıkan, tek stilde']];
 $('diff').innerHTML=diff.map(([a,b])=>`<tr><td data-l="Şu an">${a}</td><td data-l="Yeni tema"><b style="white-space:normal">${b}</b></td></tr>`).join('');
