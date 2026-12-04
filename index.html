@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alpha Burger Tema Rehberi</title>
+<title>Alpha Burger Marka Kitabı</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Rubik+Dirt&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  agency brand book from YSR Global Media to Alpha Burger: confident, warm, a little cheeky
+/* VOICE  brand book from Selim to Alpha Burger: confident, warm, a little cheeky
    IDEA   the shop itself: dark green tile wall, flame-orange logo, parmesan cream paper
    PICTURE a phone showing the first 9 posts of the new Alpha grid, panorama on top
    COLOUR emerald tile green ground, flame orange accent, cheddar support, parmesan cream, charcoal
@@ -120,6 +120,25 @@ td b{white-space:nowrap}
 .hlrow{display:flex;flex-wrap:wrap;gap:10px 12px}
 .hlrow div{text-align:center;font-size:12px;width:58px}
 .hlrow svg{width:58px;height:58px;display:block;margin-bottom:4px}
+.pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.pat{border-radius:12px;overflow:hidden;background:#1b1d1b}
+.pat svg{display:block;width:100%;height:auto}
+.pat div{padding:14px 16px 16px}
+.pat p{margin:0;font-size:14px;color:var(--mut)}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.icons div{background:#fff;border:1px solid #0000001a;border-radius:10px;padding:16px 8px 12px;text-align:center;font-size:13px}
+.icons svg{width:40px;height:40px;display:block;margin:0 auto 8px;stroke:var(--g9)}
+.irule{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.irule span{display:flex;align-items:center;gap:8px;font-size:14px;background:#fff;border:1px solid #0000001a;border-radius:8px;padding:8px 12px}
+.irule svg{width:28px;height:28px;border-radius:6px;padding:4px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.app{background:var(--g7);border-radius:12px;overflow:hidden}
+.app svg{display:block;width:100%;height:auto;background:#EDE4CF}
+.app div{padding:14px 16px 16px}
+.app h3{margin-bottom:4px}
+.app p{margin:0;font-size:14px;color:var(--mut)}
+.app b{color:var(--cr);font-weight:600}
+.warn{background:var(--g7);border-left:4px solid var(--or);border-radius:0;padding:12px 16px;font-size:15px;margin:0 0 22px;max-width:none}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);background:var(--ink)}
 footer b{color:var(--cr)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}
@@ -135,6 +154,10 @@ footer b{color:var(--cr)}
 <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B6A4E"/><stop offset="1" stop-color="#13513B"/></linearGradient>
 <radialGradient id="glow" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#F4B23E" stop-opacity=".45"/><stop offset="1" stop-color="#F4B23E" stop-opacity="0"/></radialGradient>
 <pattern id="tiles" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="20" height="10" fill="url(#tile)"/><path d="M0 9.5H20M10 0V9.5" stroke="#0B3426" stroke-width="1"/></pattern>
+<pattern id="pA" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#F4ECD8"/><text x="7" y="27" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="22" fill="#13513B">α</text><text x="37" y="57" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="22" fill="#13513B">α</text><circle cx="46" cy="15" r="2.6" fill="#EF5B24"/><circle cx="16" cy="45" r="2.6" fill="#EF5B24"/></pattern>
+<pattern id="pS" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="28" height="10" fill="#13513B"/><rect x="12" width="7" height="10" fill="#F4ECD8"/><rect x="22" width="2" height="10" fill="#EF5B24"/></pattern>
+<pattern id="pD" width="46" height="46" patternUnits="userSpaceOnUse"><g fill="#F4ECD8" opacity=".9"><ellipse cx="8" cy="9" rx="2" ry="4" transform="rotate(30 8 9)"/><ellipse cx="30" cy="6" rx="2" ry="4" transform="rotate(-40 30 6)"/><ellipse cx="20" cy="26" rx="2" ry="4" transform="rotate(75 20 26)"/><ellipse cx="40" cy="32" rx="2" ry="4" transform="rotate(10 40 32)"/><ellipse cx="9" cy="39" rx="2" ry="4" transform="rotate(-70 9 39)"/></g></pattern>
+<filter id="neon" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g id="burger">
 <ellipse cx="0" cy="62" rx="64" ry="9" fill="#000" opacity=".35"/>
 <path d="M-56 38h112a8 8 0 0 1-8 18h-96a8 8 0 0 1-8-18z" fill="url(#bun)"/>
@@ -160,13 +183,13 @@ footer b{color:var(--cr)}
 </svg>
 
 <nav aria-label="Bölümler"><div class="scroll">
-<a href="#grid">Grid</a><a href="#renk">Renk</a><a href="#yazi">Yazı</a><a href="#kurgu">Grid kuralı</a><a href="#cekim">Çekim</a><a href="#icerik">İçerik planı</a><a href="#basliklar">Başlıklar</a><a href="#profil">Profil</a>
+<a href="#grid">Grid</a><a href="#renk">Renk</a><a href="#yazi">Yazı</a><a href="#desen">Desen</a><a href="#ikon">İkonlar</a><a href="#uygulama">Uygulamalar</a><a href="#kurgu">Grid kuralı</a><a href="#cekim">Çekim</a><a href="#icerik">İçerik planı</a><a href="#basliklar">Başlıklar</a><a href="#profil">Profil</a>
 </div></nav>
 
 <header class="band" id="grid">
 <div class="wrap hero">
 <div>
-<span class="tag">Instagram tema rehberi · YSR Global Media</span>
+<span class="tag">Marka kitabı · Selim</span>
 <h1>Alpha Burger: mekânın yeşili, logonun <span>ateşi</span>.</h1>
 <p class="lede" style="margin-top:18px">Alpha Burger'ın yeni Instagram dünyasını dükkânınızın kendisinden kurduk. Zemin, fayanslarınızın zümrüt yeşilinden; vurgu, logonuzdaki alev turuncusundan geliyor. Her kare aynı ışıkta çekilecek, aynı fontla konuşacak ve "Sektörün Alfası" sloganınızı taşıyacak.</p>
 <div class="strip" role="img" aria-label="Renk oranları"><i style="background:var(--g9)"></i><i style="background:var(--ink)"></i><i style="background:var(--cr)"></i><i style="background:var(--or)"></i><i style="background:var(--ye)"></i></div>
@@ -236,6 +259,180 @@ footer b{color:var(--cr)}
 <div class="poster"><span class="cond">YENİ · PARMESAN MAKARNA</span><h3>Pazartesi sendromuna parmesan.</h3><span class="cond" style="display:flex;justify-content:space-between"><span>ALPHA BURGER &amp; MAKARNA</span><span>α</span></span></div>
 <div class="poster alt"><span class="cond" style="color:var(--mut)">ÖZEL GÖNDERİ · AYDA 1-2</span><span class="dirt">AYIN ALFASI</span><span class="cond">ARALIK · AYIN BURGERİ BURADA</span></div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="band ink" id="desen">
+<div class="wrap">
+<h2>Desen: dört doku, tek aile</h2>
+<p class="mut">Desenler ambalaja ve dijital yüzeylere karakter katarken logoya da alan açıyor. Hepsi paletimizdeki renklerle çizildi. Bir yüzeyde tek desen kullanıyoruz, desenin üstüne yazı gelmiyor: yazı her zaman düz renkli bir bant içinde duruyor.</p>
+<div class="pats" style="margin-top:20px">
+<div class="pat"><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="url(#pA)"/></svg><div><h3>α tekrarı</h3><p>Logonuzdaki α işaretinden türedi. Hamburger kâğıdı, bardak ve kutu kapaklarında kullanılıyor.</p></div></div>
+<div class="pat"><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="url(#pS)"/></svg><div><h3>Alfa şerit</h3><p>Önlüklerinizdeki şeritten geliyor. Poşetin yan yüzünde, kutu kenarlarında ve hikâye çerçevelerinde.</p></div></div>
+<div class="pat"><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="#EF5B24"/><rect width="300" height="180" fill="url(#pD)"/></svg><div><h3>Susam</h3><p>Burger ekmeğindeki susamlar. Turuncu posterlerde, makarna kutusunda, kampanya ve sticker'larda.</p></div></div>
+<div class="pat"><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="url(#tiles)"/></svg><div><h3>Fayans</h3><p>Dükkân duvarınızın kendisi. Menü zemininde, dijital zeminlerde ve fotoğraf fonunda.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="band cream" id="ikon">
+<div class="wrap">
+<h2>İkonlar: tek çizgi, yuvarlak uç</h2>
+<p class="mut">18 ikonluk bu set menüde, hikâyelerde, öne çıkanlarda ve ambalajda ortak bir dil kuruyor. 24 px ızgarada, 2 px kalınlıkta ve yuvarlak uçlu çiziliyorlar. Dolgu yok, tek renk.</p>
+<div class="icons" id="icons" style="margin-top:18px"></div>
+<div class="irule" id="irule"></div>
+</div>
+</section>
+
+<section class="band" id="uygulama">
+<div class="wrap">
+<h2>Uygulamalar: kâğıttan tabelaya</h2>
+<p class="mut">Ambalajdan üniformaya kadar her temas noktası aynı sistemle konuşuyor. Ölçüler önerimizdir, baskı öncesinde matbaa ile birlikte netleştireceğiz.</p>
+<p class="warn">Taslaklardaki "ALPHA" yazısı ve α işareti yerleşimi göstermek içindir. Baskı dosyalarında orijinal logonuz kullanılacak.</p>
+<div class="apps">
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Hamburger kâğıdı taslağı">
+<g transform="translate(200 150) rotate(-8)">
+<rect x="-104" y="-102" width="220" height="220" fill="#000" opacity=".16"/>
+<rect x="-110" y="-110" width="220" height="220" fill="url(#pA)"/>
+<rect x="-110" y="58" width="220" height="4" fill="#EF5B24"/>
+<rect x="-110" y="62" width="220" height="48" fill="#13513B"/>
+<text x="0" y="92" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="15" fill="#F4ECD8">SEKTÖRÜN ALFASI</text>
+</g>
+<use href="#burger" transform="translate(250 118) scale(.6)"/>
+</svg><div><h3>Hamburger kâğıdı</h3><p><b>30×30 cm</b> · yağ geçirmez kâğıt, 35–40 g/m² · krem zemine 2 renk baskı. Her fotoğrafta görünecek imza obje.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Kâğıt poşet taslağı">
+<ellipse cx="215" cy="276" rx="112" ry="9" fill="#000" opacity=".14"/>
+<path d="M160 96C160 44 232 44 232 96" fill="none" stroke="#B88A4E" stroke-width="6" stroke-linecap="round"/>
+<polygon points="270,92 312,100 312,268 270,272" fill="url(#pS)"/>
+<polygon points="270,92 312,100 312,268 270,272" fill="#000" opacity=".28"/>
+<rect x="120" y="92" width="150" height="180" fill="#13513B"/>
+<rect x="120" y="92" width="150" height="12" fill="#0D3A2A"/>
+<text x="195" y="166" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="27" fill="#F4ECD8">ALPHA</text>
+<text x="195" y="186" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="10" letter-spacing="1.2" fill="#F4ECD8">BURGER &amp; MAKARNA</text>
+<rect x="120" y="222" width="150" height="28" fill="#EF5B24"/>
+<text x="195" y="241" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="10.5" fill="#121412">SEKTÖRÜN ALFASI</text>
+</svg><div><h3>Kâğıt poşet</h3><p><b>26×14×32 cm</b> orta, <b>32×17×44 cm</b> büyük · bükme saplı kraft, dışı zümrüt baskı · yan yüzde Alfa şerit.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Burger kutusu taslağı">
+<ellipse cx="208" cy="252" rx="128" ry="11" fill="#000" opacity=".14"/>
+<polygon points="100,140 280,140 318,98 138,98" fill="url(#pA)"/>
+<polygon points="280,140 318,98 318,202 280,244" fill="#0D3A2A"/>
+<rect x="100" y="140" width="180" height="104" fill="#13513B"/>
+<path d="M100 172H280L318 130" fill="none" stroke="#0B3426" stroke-width="2"/>
+<rect x="100" y="140" width="180" height="5" fill="#EF5B24"/>
+<text x="190" y="218" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="26" fill="#F4ECD8">ALPHA</text>
+<text x="190" y="236" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#EF5B24">EL YAPIMI BURGER</text>
+</svg><div><h3>Burger kutusu</h3><p><b>12×12×8 cm</b> · karton, iç yüzü yağ bariyerli · kapakta α deseni, ön yüzde zümrüt.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Makarna kutusu taslağı">
+<ellipse cx="200" cy="262" rx="86" ry="9" fill="#000" opacity=".14"/>
+<path d="M120 112L138 248A62 12 0 0 0 262 248L280 112Z" fill="#EF5B24"/>
+<path d="M120 112L138 248A62 12 0 0 0 262 248L280 112Z" fill="url(#pD)"/>
+<path d="M127 162H273L267 206H133Z" fill="#F4ECD8"/>
+<text x="200" y="182" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="13" fill="#13513B">PARMESAN</text>
+<text x="200" y="199" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="13" fill="#13513B">MAKARNA</text>
+<text x="200" y="146" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="18" fill="#F4ECD8">ALPHA</text>
+<ellipse cx="200" cy="112" rx="81" ry="18" fill="#13513B"/>
+<ellipse cx="200" cy="110" rx="70" ry="13" fill="#1B6A4E"/>
+<text x="200" y="116" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="15" fill="#EF5B24">α</text>
+</svg><div><h3>Makarna kutusu</h3><p><b>750 ml</b> kâse + kapak · PE kaplı karton · turuncu gövde, susam deseni, krem etiket bandı.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Patates kutusu taslağı">
+<ellipse cx="200" cy="262" rx="70" ry="8" fill="#000" opacity=".14"/>
+<g fill="#F2C462" stroke="#DDA43F" stroke-width="1.5">
+<rect x="158" y="78" width="13" height="80" rx="2" transform="rotate(-12 164 118)"/><rect x="176" y="62" width="13" height="90" rx="2" transform="rotate(-4 182 107)"/><rect x="194" y="70" width="13" height="86" rx="2" transform="rotate(3 200 113)"/><rect x="212" y="60" width="13" height="92" rx="2" transform="rotate(8 218 106)"/><rect x="229" y="80" width="13" height="78" rx="2" transform="rotate(15 235 119)"/><rect x="186" y="88" width="13" height="70" rx="2" transform="rotate(-20 192 123)"/>
+</g>
+<path d="M140 140Q200 170 260 140L240 255H160Z" fill="#13513B"/>
+<path d="M140 140Q200 170 260 140" fill="none" stroke="#F4ECD8" stroke-width="5"/>
+<text x="200" y="232" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="58" fill="#EF5B24">α</text>
+</svg><div><h3>Patates kutusu</h3><p><b>Orta boy</b> kepçe kutu · karton · zümrüt gövdede turuncu α, kenarda krem çizgi.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Karton bardak taslağı">
+<ellipse cx="200" cy="262" rx="52" ry="8" fill="#000" opacity=".14"/>
+<path d="M158 92H242L230 255H170Z" fill="url(#pA)"/>
+<path d="M162 140H238L234 196H166Z" fill="#13513B"/>
+<text x="200" y="174" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="15" fill="#F4ECD8">ALPHA</text>
+<rect x="150" y="78" width="100" height="16" rx="6" fill="#121412"/>
+<rect x="162" y="69" width="76" height="11" rx="4" fill="#232623"/>
+<path d="M230 255H170" stroke="#0D3A2A" stroke-width="3"/>
+</svg><div><h3>Karton bardak</h3><p><b>8 oz / 12 oz</b> · çift cidarlı karton · α deseni, ortada zümrüt bant, kömür kapak.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Paket mühür sticker taslağı">
+<path id="stc" d="M200 150m-55 0a55 55 0 1 1 110 0a55 55 0 1 1-110 0" fill="none"/>
+<circle cx="204" cy="156" r="78" fill="#000" opacity=".14"/>
+<circle cx="200" cy="150" r="78" fill="#EF5B24"/>
+<circle cx="200" cy="150" r="68" fill="none" stroke="#F4ECD8" stroke-width="2" stroke-dasharray="4 5"/>
+<text font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="13" letter-spacing="2.2" fill="#121412"><textPath href="#stc">EL YAPIMI · SEKTÖRÜN ALFASI · POLATLI ·</textPath></text>
+<text x="200" y="172" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="60" fill="#F4ECD8">α</text>
+</svg><div><h3>Paket mühür sticker</h3><p><b>Ø 5 cm</b> · kuşe etiket · poşet ağzını ve kutuları kapatır, paket serviste "açılmadı" güvencesi verir.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Masa menüsü taslağı">
+<g transform="rotate(-3 200 150)">
+<rect x="131" y="34" width="150" height="244" rx="4" fill="#000" opacity=".16"/>
+<rect x="125" y="28" width="150" height="244" rx="4" fill="#13513B"/>
+<text x="143" y="68" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="22" fill="#EF5B24">MENÜ</text>
+<g font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="11" letter-spacing="1.5" fill="#F4ECD8">
+<text x="143" y="98">BURGERLER</text><text x="143" y="146">MAKARNALAR</text><text x="143" y="194">YANINDA</text><text x="143" y="236">İÇECEKLER</text></g>
+<g fill="#F4ECD8" opacity=".35"><rect x="143" y="105" width="84" height="4"/><rect x="143" y="115" width="70" height="4"/><rect x="143" y="125" width="78" height="4"/><rect x="143" y="153" width="80" height="4"/><rect x="143" y="163" width="66" height="4"/><rect x="143" y="201" width="74" height="4"/><rect x="143" y="211" width="60" height="4"/><rect x="143" y="243" width="70" height="4"/><rect x="143" y="253" width="58" height="4"/></g>
+<g fill="#EF5B24"><rect x="240" y="105" width="18" height="4"/><rect x="240" y="115" width="18" height="4"/><rect x="240" y="125" width="18" height="4"/><rect x="240" y="153" width="18" height="4"/><rect x="240" y="163" width="18" height="4"/><rect x="240" y="201" width="18" height="4"/><rect x="240" y="211" width="18" height="4"/><rect x="240" y="243" width="18" height="4"/><rect x="240" y="253" width="18" height="4"/></g>
+</g>
+</svg><div><h3>Masa menüsü</h3><p><b>A5 dikey</b> · 350 g mat kuşe, çift yüz · zümrüt zemin, fiyatlar turuncu. Arka yüzde QR menü ve yemek kartı logoları.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Önlük ve şapka taslağı">
+<path d="M176 42Q200 18 224 42" fill="none" stroke="#121412" stroke-width="5"/>
+<path d="M132 112q-26 4-34 24M268 112q26 4 34 24" fill="none" stroke="#121412" stroke-width="4" stroke-linecap="round"/>
+<path d="M170 40H230V80L268 104V272H132V104L170 80Z" fill="#121412"/>
+<rect x="182" y="40" width="7" height="232" fill="#13513B"/><rect x="211" y="40" width="7" height="232" fill="#13513B"/>
+<rect x="150" y="196" width="100" height="44" rx="3" fill="#1f221f"/>
+<circle cx="200" cy="132" r="21" fill="#EF5B24"/>
+<text x="200" y="142" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="22" fill="#F4ECD8">α</text>
+<path d="M296 250Q296 204 333 204Q370 204 370 250Z" fill="#13513B"/>
+<path d="M296 250Q340 264 394 252L390 245Q340 254 296 244Z" fill="#0D3A2A"/>
+<text x="333" y="238" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="17" fill="#EF5B24">α</text>
+</svg><div><h3>Önlük ve şapka</h3><p>Mevcut kömür önlük ve zümrüt şeritler korunuyor · göğüste turuncu α arma (nakış) · zümrüt şapkada turuncu α.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Neon tabela taslağı">
+<rect width="400" height="300" fill="url(#tiles)"/>
+<rect x="56" y="92" width="288" height="116" rx="12" fill="#06110c" opacity=".55"/>
+<text x="200" y="143" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="800" font-size="29" fill="#FFC2A6" filter="url(#neon)">Sektörün</text>
+<text x="200" y="187" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="36" fill="#FF7A45" filter="url(#neon)">Alfası</text>
+</svg><div><h3>Neon tabela</h3><p>İç mekânda, fayans duvarın üstünde · turuncu LED neon · mevcut "Sektörün Alfası" tabelanız yeni fontla yenilenebilir.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Sadakat kartı taslağı">
+<g transform="rotate(-4 200 150)">
+<rect x="61" y="76" width="290" height="165" rx="10" fill="#000" opacity=".16"/>
+<rect x="55" y="70" width="290" height="165" rx="10" fill="#F4ECD8"/>
+<rect x="55" y="70" width="290" height="10" fill="url(#pS)"/>
+<text x="75" y="112" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="16" fill="#13513B">9 ALPHA, 1 HEDİYE</text>
+<g fill="#EF5B24"><circle cx="92" cy="148" r="15"/><circle cx="144" cy="148" r="15"/><circle cx="196" cy="148" r="15"/><circle cx="248" cy="148" r="15"/><circle cx="300" cy="148" r="15"/><circle cx="92" cy="194" r="15"/></g>
+<g font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="15" fill="#F4ECD8" text-anchor="middle"><text x="92" y="154">α</text><text x="144" y="154">α</text><text x="196" y="154">α</text><text x="248" y="154">α</text><text x="300" y="154">α</text><text x="92" y="200">α</text></g>
+<g fill="none" stroke="#13513B" stroke-width="2" stroke-dasharray="3 3"><circle cx="144" cy="194" r="15"/><circle cx="196" cy="194" r="15"/><circle cx="248" cy="194" r="15"/></g>
+<circle cx="300" cy="194" r="17" fill="#13513B"/>
+<use href="#burger" transform="translate(300 196) scale(.15)"/>
+<text x="75" y="226" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="11" letter-spacing="1" fill="#4b5a51">HER BURGER YA DA MAKARNADA BİR DAMGA</text>
+</g>
+</svg><div><h3>Sadakat kartı</h3><p><b>8,5×5,5 cm</b> · kartvizit kartonu · 9 damga + 1 hediye. Öğrencileri geri getirmek için önerimiz, onayınıza bağlı.</p></div></div>
+
+<div class="app"><svg viewBox="0 0 400 300" role="img" aria-label="Sosyal medya şablonları taslağı">
+<rect x="40" y="50" width="112" height="140" rx="6" fill="#EF5B24"/>
+<rect x="40" y="50" width="112" height="140" rx="6" fill="url(#pD)" opacity=".5"/>
+<text font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="13" fill="#121412"><tspan x="50" y="80">ÖNCE</tspan><tspan x="50" y="96">ALPHA,</tspan></text>
+<text x="50" y="112" font-family="Unbounded,Arial Black,sans-serif" font-weight="800" font-size="9" fill="#F4ECD8">sonra diyet.</text>
+<use href="#burger" transform="translate(112 160) scale(.32)"/>
+<rect x="168" y="30" width="101" height="180" rx="6" fill="#13513B"/>
+<rect x="168" y="30" width="101" height="9" fill="url(#pS)"/><rect x="168" y="201" width="101" height="9" fill="url(#pS)"/>
+<text font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="12"><tspan x="178" y="70" fill="#F4ECD8">GÜNÜN</tspan><tspan x="178" y="86" fill="#EF5B24">MENÜSÜ</tspan></text>
+<use href="#pasta" transform="translate(218 150) scale(.42)"/>
+<rect x="285" y="30" width="101" height="180" rx="6" fill="#121412"/>
+<rect x="289" y="52" width="93" height="124" fill="none" stroke="#F4ECD8" stroke-opacity=".45" stroke-dasharray="4 4"/>
+<text x="335" y="110" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="10.5" fill="#F4ECD8">PARMESAN</text>
+<text x="335" y="126" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="10.5" fill="#EF5B24">YAĞMURU</text>
+<g font-family="Barlow,sans-serif" font-weight="600" font-size="12" fill="#4b5a51" text-anchor="middle"><text x="96" y="214">Gönderi 4:5</text><text x="218" y="232">Hikâye 9:16</text><text x="335" y="232">Reels kapak</text></g>
+</svg><div><h3>Sosyal medya şablonları</h3><p>Gönderi <b>1080×1350</b> · hikâye <b>1080×1920</b> · Reels kapağı 1080×1920, grid'de görünen alan kesikli çizgiyle işaretli.</p></div></div>
+
 </div>
 </div>
 </section>
@@ -333,7 +530,7 @@ El yapımı burger &amp; parmesan makarna
 </div>
 </section>
 
-<footer>Hazırlayan: <b>Kemal Selim Koç · YSR Global Media</b><br>Bu rehber Alpha Burger &amp; Makarna için hazırlanmıştır. Kampanya önerileri (öğrenci ve aile menüsü) ve yağlık kâğıdı baskısı onayınıza bağlıdır.</footer>
+<footer>Hazırlayan: <b>Kemal Selim Koç</b><br>Bu rehber Alpha Burger &amp; Makarna için hazırlanmıştır. Kampanya önerileri (öğrenci ve aile menüsü) ve yağlık kâğıdı baskısı onayınıza bağlıdır.</footer>
 
 <script>
 {
@@ -355,6 +552,29 @@ const hlVar=[
 ['D · Kömür zemin, cheddar çizgi',false,'Gece havası. Daha premium ve sert bir duruş.','#121412','#F4B23E','#121412']];
 $('hlMini').innerHTML=hl.slice(0,5).map(([n,k])=>`<div>${hlSvg(k,'#EF5B24','#F4ECD8','#EF5B24')}${n}</div>`).join('');
 $('hlOpts').innerHTML=hlVar.map(([t,rec,d,bg,fg,ring])=>`<div class="hlopt"><h4>${t}${rec?'<span>ÖNERİMİZ</span>':''}</h4><p>${d}</p><div class="hlrow">${hl.map(([n,k])=>`<div>${hlSvg(k,bg,fg,ring)}${n}</div>`).join('')}</div></div>`).join('');
+
+const ic=[
+['Burger','M4 11c0-4 3.6-6 8-6s8 2 8 6zM3 14.5h18M4 17.5h16c0 1.7-1.3 2.5-3 2.5H7c-1.7 0-3-.8-3-2.5z'],
+['Makarna','M3 12h18c-.6 4.5-4.4 7-9 7s-8.4-2.5-9-7zM16 3l-3 9M7 10c2-3 6-3 8 0'],
+['Patates','M6 10h12l-1.5 10h-9zM8 10V4M11 10V3M13.5 10V4M16 10V5'],
+['İçecek','M7 7h10l-1.2 13H8.2zM6 7h12M12 7l2-4h3'],
+['Sos','M5 12h14l-1.5 6h-11zM8 12c0-2 1.5-3 4-3s4 1 4 3'],
+['Acı','M5 19c7 1 12-4 12-10 0-1.5-1-2.5-2.5-2.5S12 8 12 10c0 4-3 7-7 9zM15.5 6.5c0-2 1-3 2.5-3.5'],
+['Vejetaryen','M5 19C5 10 11 5 19 5c0 8-5 14-14 14zM5 19l8-8'],
+['Parmesan','M3 17l15-11 3 11zM9 14h.01M14 13h.01M16.5 10h.01'],
+['Paket servis','M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2'],
+['Konum','M12 21c-5-5.5-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6.5-7 12zM12 9h.01'],
+['Saat','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'],
+['Yemek kartı','M3 6h18v12H3zM3 10h18M7 15h4'],
+['El yapımı','M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7-2.5 0-4-1.5-5.5-4L4 12.5a1.5 1.5 0 0 1 2.5-1.5L8 13'],
+['Yeni','M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z'],
+['Kampanya','M3 12V4h8l10 10-8 8zM7.5 8h.01'],
+['Telefon','M8 3h8v18H8zM11 18h2'],
+['Aile','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M10 20c0-3.5 2.7-6 6-6s6 2.5 6 6'],
+['Öğrenci','M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6']];
+const icSvg=(d,st)=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${st?` style="${st}"`:''}><path d="${d}"/></svg>`;
+$('icons').innerHTML=ic.map(([n,d])=>`<div>${icSvg(d)}${n}</div>`).join('');
+$('irule').innerHTML=[['background:#13513B;stroke:#F4ECD8','Koyu zeminde krem'],['background:#F4ECD8;stroke:#13513B;border:1px solid #0000001a','Açık zeminde zümrüt'],['background:#EF5B24;stroke:#121412','Turuncu sadece vurgu: yeni, kampanya'],['background:#EF5B24;stroke:#F4ECD8','Öne çıkanlarda turuncu zemin, krem çizgi']].map(([s,t])=>`<span>${icSvg(ic[0][1],s)}${t}</span>`).join('');
 
 const sw=[['#13513B','Fayans zümrüdü','Ana zemin: dükkândaki fayansların rengi, öne çıkan kapakları'],['#0D3A2A','Koyu zümrüt','Kartlar, gölgeler, ikincil zemin'],['#EF5B24','Alev turuncu','Poster zeminleri, başlık vurgusu, fiyat'],['#F4B23E','Cheddar','Sadece küçük detaylar: fiyat etiketi, Rubik Dirt gönderileri'],['#F4ECD8','Parmesan krem','Yeşil üstüne yazı, açık poster zemini'],['#121412','Kömür','Gece çekimleri, Reels kapak zemini']];
 $('sw').innerHTML=sw.map(([h,n,u])=>`<div><i style="background:${h}"></i><p><b>${n}</b><code>${h}</code><br>${u}</p></div>`).join('');
@@ -400,7 +620,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(pointer: fine)').matches;
 
 /* hover tilt on phone and cards */
-document.querySelectorAll('.card,.poster,.sw>div,.heads>div').forEach(el=>{if(!el.dataset.tilt)el.dataset.tilt='7'});
+document.querySelectorAll('.card,.poster,.sw>div,.heads>div,.app,.pat').forEach(el=>{if(!el.dataset.tilt)el.dataset.tilt='7'});
 if(fine&&!reduce){
 document.querySelectorAll('[data-tilt]').forEach(el=>{
 const m=+el.dataset.tilt,b=el.classList.contains('phone')?[-9,4]:[0,0];
