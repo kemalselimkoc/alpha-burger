@@ -220,7 +220,7 @@ footer b{color:var(--cr)}
 
 <div>
 <div class="stage"><div class="phone" data-tilt="16"><div class="screen">
-<div class="prof"><div class="av"><span>α</span></div><div><b>alpha.burgerr</b><small>Alpha Burger &amp; Makarna<br>Sektörün Alfası · Polatlı</small></div></div>
+<div class="prof"><div class="av"><span>α</span></div><div><b>alpha.burgerr</b><small>Alpha Burger &amp; Makarna<br>Sektörün Alfası. 🔥<br>📍 Polatlı · 💳 Ticket geçerli</small></div></div>
 <div class="hl" id="hlMini"></div>
 <div class="grid">
 <div class="pano"><svg viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Üç gönderilik panorama: Sektörün Alfası">
@@ -591,11 +591,8 @@ footer b{color:var(--cr)}
 <div class="two" style="margin-top:14px">
 <div>
 <h3>Bio önerimiz</h3>
-<div class="bio" id="bioText">Sektörün Alfası.
-El yapımı burger &amp; parmesan makarna
-📍 Polatlı</div>
-<button class="btn" id="copy" type="button">Bio'yu kopyala</button>
-<p class="mut" style="font-size:14px;margin-top:12px">Bio'yu kısa ve net tutuyoruz. Adres, çalışma saatleri, QR menü ve sipariş linkleri bio'daki tek bir link sayfasında toplanıyor.</p>
+<p class="mut" style="font-size:15px">Ne sattığımızı yazmıyoruz: adınızda ve gönderilerinizde zaten görünüyor. Bio'da bir duygu cümlesi ve kapıya kadar getiren bilgiler var: konum, saat, Ticket. Menü ve sipariş tek link sayfasında. Üç seçenek hazırladık, önerimiz ilki. Hepsi Instagram'ın 150 karakter sınırına sığıyor.</p>
+<div id="bios"></div>
 </div>
 <div>
 <h3>Öne çıkanlar</h3>
@@ -678,7 +675,7 @@ $('mix').innerHTML=mix.map(([n,v])=>`<div><b style="font-weight:500">${n}</b><sp
 const week=[['Pazartesi','Reels','Mutfaktan: köfte basma, parmesan rendeleme'],['Çarşamba','Gönderi','Poster serisi, başlık havuzundan'],['Cuma','Reels','Hafta sonu çağrısı: arkadaş ya da aile masası'],['Cumartesi','Karusel','Ürün tanıtımı: bir burger, bir makarna'],['Her gün','Hikâye','Günün menüsü, anketler, müşteri paylaşımları']];
 $('week').innerHTML=week.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Gün','Format','Ne paylaşılır'][i]}">${i==0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join('');
 
-const aud=[['Aileler','Hafta sonu aile masası, çocukların tepkileri, paylaşmalık menü. Mesajımız: "Sürü halinde gelin."'],['Çalışanlar','Öğle arası hızlı servis, yemek kartlarının geçtiği bilgisi, cuma Reels\'i. Mesajımız: "Öğle arası alfası."'],['Öğrenciler','Trend Reels, sınav haftası içerikleri, öğrenci menüsü önerimiz (onayınıza bağlı). Mesajımız: fiyat-performans.']];
+const aud=[['Aileler','Hafta sonu aile masası, çocukların tepkileri, paylaşmalık menü. Mesajımız: "Sürü halinde gelin."'],['Çalışanlar','Öğle arası hızlı servis, Ticket geçtiği bilgisi, cuma Reels\'i. Mesajımız: "Öğle arası alfası."'],['Öğrenciler','Trend Reels, sınav haftası içerikleri, öğrenci menüsü önerimiz (onayınıza bağlı). Mesajımız: fiyat-performans.']];
 $('aud').innerHTML=aud.map(([h,t])=>`<div class="card"><h3>${h}</h3><p style="margin:0">${t}</p></div>`).join('');
 
 const heads=[['Sektörün Alfası.','Panorama, imza poster'],['Önce Alpha, sonra diyet.','Burger gönderisi'],['Burger mi, makarna mı? İkisi de.','Konsept gönderisi'],['Pazartesi sendromuna parmesan.','Haftalık makarna'],['Sürü halinde gelin.','Aile menüsü, hafta sonu'],['Öğle arası alfası.','Çalışanlar, yemek kartı'],['El yapımı. Acele yok, bekleme de yok.','Ürün, mutfak'],['Parmesan yağmuru başladı.','Makarna Reels kapağı'],['Önce Alpha, sonra ders.','Öğrenci, sınav haftası'],['Cuma akşamı alfası.','Hafta sonu çağrısı'],['Peynir eridi, bahane bitti.','Burger Reels kapağı'],['Bugün kim ısmarlıyor?','Arkadaş masası, etkileşim'],['Bir ısırık, tam alfa.','Ürün yakın çekim'],['Sınav stresine sıcak burger.','Öğrenci']];
@@ -772,10 +769,25 @@ $('reply').innerHTML=reply.map(([a,b])=>`<tr><td data-l="Durum"><b>${a}</b></td>
 $('wok').innerHTML=['<b>alfa</b>, <b>sürü</b>: markanın kendi kelimeleri','<b>masa</b>, <b>ısırık</b>, <b>mola</b>: davet eden kelimeler','<b>el yapımı</b>, <b>eriyen</b>, <b>çıtır</b>, <b>sıcak sıcak</b>: ürünü anlatan kelimeler','<b>parmesan yağmuru</b>: makarnanın imza ifadesi'].map(t=>`<li>${t}</li>`).join('');
 $('wno').innerHTML=['"Efsane", "lezzet şöleni", "damak çatlatan": herkesin kullandığı klişeler','"En ucuz", "bedava": fiyat-performansı ucuzluğa indirger','"%100 doğal", "katkısız": belgelenmeden yazılmaz','Rakip markaların adları'].map(t=>`<li>${t}</li>`).join('');
 
-const diff=[['Her gönderi farklı tarzda','Tek ışık, tek ön ayar, tek font sistemi'],['Makarna neredeyse hiç görünmüyor','İçeriğin %15\'i makarna, ayrı bir öne çıkan'],['Logo turuncu, mekân yeşil, birbirinden kopuk','Yeşil zemin ve turuncu vurgu tek sistemde'],['Bio\'da adres ve saat yok, link bir Google araması','Kısa bio, tüm bilgiler tek link sayfasında'],['2 öne çıkan, farklı stillerde','6 öne çıkan, tek stilde']];
+const diff=[['Her gönderi farklı tarzda','Tek ışık, tek ön ayar, tek font sistemi'],['Makarna neredeyse hiç görünmüyor','İçeriğin %15\'i makarna, ayrı bir öne çıkan'],['Logo turuncu, mekân yeşil, birbirinden kopuk','Yeşil zemin ve turuncu vurgu tek sistemde'],['Bio\'da adres ve saat yok, link bir Google araması','Bio\'da konum, saat ve Ticket; menü ve sipariş tek link sayfasında'],['2 öne çıkan, farklı stillerde','6 öne çıkan, tek stilde']];
 $('diff').innerHTML=diff.map(([a,b])=>`<tr><td data-l="Şu an">${a}</td><td data-l="Yeni tema"><b style="white-space:normal">${b}</b></td></tr>`).join('');
 
-$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('bioText').textContent);b.textContent='Kopyalandı'}catch(e){b.textContent='Kopyalanamadı, metni seçip kopyalayın'}setTimeout(()=>b.textContent='Bio\'yu kopyala',2200)});
+const bios=[
+['A · Slogan önde',true,`Sektörün Alfası. 🔥
+📍 Polatlı · [adres]
+🕚 [saat]
+💳 Ticket geçerli
+👇 Menü, konum ve sipariş`],
+['B · Sürü daveti',false,`Polatlı'da sürünün buluşma noktası.
+📍 [adres]
+🕚 [saat] · 💳 Ticket geçerli
+👇 Menü ve konum`],
+['C · Esprili',false,`Önce Alpha, sonra her şey. 🔥
+📍 Polatlı · 🕚 [saat]
+💳 Ticket geçerli
+👇 Tüm linkler`]];
+$('bios').innerHTML=bios.map(([t,rec,b],i)=>`<div class="hlopt"><h4>${t}${rec?'<span>ÖNERİMİZ</span>':''}</h4><div class="bio" id="bio${i}">${ph(b)}</div><button class="btn" type="button" data-bio="${i}">Bio'yu kopyala</button></div>`).join('');
+$('bios').addEventListener('click',async e=>{const b=e.target.closest('[data-bio]');if(!b)return;try{await navigator.clipboard.writeText($('bio'+b.dataset.bio).textContent);b.textContent='Kopyalandı'}catch(err){b.textContent='Kopyalanamadı, metni seçip kopyalayın'}setTimeout(()=>b.textContent='Bio\'yu kopyala',2200)});
 }
 </script>
 <canvas id="fx" aria-hidden="true"></canvas>
