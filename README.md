@@ -1,7 +1,19 @@
 # Alpha Burger & Makarna · Marka Kitabı
 
-Alpha Burger & Makarna için hazırlanan marka kitabı: renk paleti, yazı sistemi, desenler, ikon seti, ambalaj ve basılı uygulamalar, çekim standartları, Instagram grid'i, içerik planı ve profil düzeni.
+Sektörün Alfası. Alpha Burger & Makarna (Polatlı) için hazırlanan marka kitabı.
 
-Kitabı görüntülemek için `index.html` dosyasını tarayıcıda açın ya da GitHub Pages bağlantısını kullanın.
+## İçerik
+
+- Marka özü: konumlandırma, vaat, değerler, kişilik
+- Logo kullanımı: renk versiyonları, koruma alanı, minimum boyut, yanlış kullanımlar
+- Renk paleti (HEX ve CMYK), yazı sistemi, desenler, ikon seti
+- Ambalaj ve basılı uygulamalar: hamburger kâğıdı, poşet, kutular, bardak, sticker, menü, önlük, tabela, sadakat kartı
+- Instagram: grid kuralı, çekim standartları, içerik planı, profil ve öne çıkanlar
+- Metinler: ses tonu, yazım kuralları, başlık havuzu, caption, çağrı, hashtag ve cevap şablonları
+
+## Dosyalar
+
+- `index.html`: marka kitabı (GitHub Pages bağlantısından ya da tarayıcıda açarak görüntülenir)
+- `logo.svg`: vektör logo, şeffaf zemin
 
 Hazırlayan: **Kemal Selim Koç**
