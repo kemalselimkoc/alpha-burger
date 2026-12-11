@@ -15,6 +15,6 @@ Sektörün Alfası. Alpha Burger & Makarna (Polatlı) için hazırlanan marka ki
 
 - `index.html`: marka kitabı (GitHub Pages bağlantısından ya da tarayıcıda açarak görüntülenir)
 - `logo.svg`: vektör logo, şeffaf zemin
-- `kart/`: sadakat kartı tasarımları (dört öneri ve Ömer'in önerisi, ön ve arka yüz); `kart/pdf/` altında baskı dosyaları (85×55 mm + 3 mm taşırma)
+- `kart/`: sadakat kartı tasarımları (dört öneri, ön ve arka yüz); `kart/pdf/` altında baskı dosyaları (85×55 mm + 3 mm taşırma)
 
 Hazırlayan: **Kemal Selim Koç**
