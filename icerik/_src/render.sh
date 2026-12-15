@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# HTML tasarımları PNG'ye çevirir (Edge headless). Kullanım: bash render.sh [dosya-adı-öneki]
-D="$(cd "$(dirname "$0")/../2026-12-sezon-finali" && pwd)"
+# HTML tasarımları PNG'ye çevirir (Edge headless). Kullanım: [DIR=klasör] bash render.sh [dosya-adı-öneki]
+D="$(cd "$(dirname "$0")/../${DIR:-2026-12-sezon-finali}" && pwd)"
 E="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 TMP="${TEMP:-/tmp}/alpha-render"; mkdir -p "$TMP"
 for h in "$D"/${1}*.html; do
