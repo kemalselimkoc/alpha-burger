@@ -218,8 +218,11 @@ const FONTS = '<link href="https://fonts.googleapis.com/css2?family=Unbounded:wg
 const SCRIPT = `<script>document.fonts.ready.then(()=>{
 document.querySelectorAll('[data-fit]').forEach(t=>{const w=+t.dataset.fit,l=t.getComputedTextLength();if(l>w)t.setAttribute('font-size',(parseFloat(t.getAttribute('font-size'))*w/l).toFixed(1));});
 document.body.dataset.ready=1;});</script>`;
+module.exports = { defs, T, small, logo, burger, bottle, burst, badge, rnd, FONTS: null };
+if (require.main === module) {
 fs.mkdirSync(OUT, { recursive: true });
 for (const [k, f] of Object.entries(faces)) {
   fs.writeFileSync(path.join(OUT, k + '.html'), `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${f.title}</title>${FONTS}<style>html,body{margin:0;padding:0;background:#000}svg{display:block;width:${f.w}px;height:${f.h}px}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f.w} ${f.h}">${defs}${f.svg}</svg>${SCRIPT}</body></html>\n`);
 }
 console.log('ok', Object.keys(faces).join(','));
+}
